@@ -1,0 +1,224 @@
+.section {
+  position: relative;
+  padding-block: var(--space-section-lg);
+  padding-inline: var(--pad-gutter);
+  border-top: 1px solid var(--color-border-subtle);
+  overflow: clip;
+  scroll-margin-top: 6rem;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(46 68% 47% / 0.32),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  left: -10rem;
+  bottom: -12rem;
+  width: min(32rem, 70vw);
+  height: min(32rem, 70vw);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    hsl(26 43% 50% / 0.12) 0%,
+    transparent 68%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 46rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.eyebrowLine {
+  width: 2rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, var(--color-copper-mine), hsl(46 68% 47% / 0.35));
+}
+
+.title {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 42rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 0.5rem + 1.5vw, 1.5rem);
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+  height: 100%;
+}
+
+.reveal {
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: clamp(1.4rem, 1rem + 1.6vw, 2rem);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(130% 120% at 0% 0%, hsl(26 43% 50% / 0.08), transparent 55%),
+    linear-gradient(180deg, hsl(0 0% 13%), hsl(0 0% 10.5%));
+  overflow: hidden;
+  transition:
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(46 68% 47% / 0.28),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  border-radius: 0.9rem;
+  border: 1px solid hsl(26 43% 50% / 0.3);
+  background: var(--color-copper-soft);
+  color: hsl(26 55% 68%);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.index {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--color-text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardTitle {
+  font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+.cardText {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: hsl(26 43% 50% / 0.4);
+    box-shadow: 0 18px 40px -24px hsl(0 0% 0% / 0.9);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .iconTile {
+    border-color: hsl(26 43% 50% / 0.5);
+    background: hsl(26 43% 50% / 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .iconTile {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

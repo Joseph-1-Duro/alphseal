@@ -1,49 +1,150 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =========================================
+     COLOR PALETTE (HSL)
+     Darkest value used as background.
+     CTA uses copper-mine (accent gold also available).
+     ========================================= */
+  --color-primary: hsl(0 0% 8%); /* #141414 - darkest */
+  --color-secondary: hsl(0 0% 17%); /* #2b2b2b */
+  --color-accent: hsl(46 68% 47%); /* #c9a227 */
+  --color-neutral: hsl(43 50% 93%); /* #f6f1e4 */
+  --color-inkwell: hsl(248 13% 13%); /* #1d1c24 */
+  --color-copper-mine: hsl(26 43% 50%); /* #b67849 */
+
+  /* Semantic roles */
+  --color-bg: var(--color-primary);
+  --color-bg-subtle: var(--color-inkwell);
+  --color-surface: hsl(0 0% 12%);
+  --color-surface-elevated: var(--color-secondary);
+  --color-border: hsl(0 0% 22%);
+  --color-border-subtle: hsl(0 0% 15%);
+
+  --color-text: var(--color-neutral);
+  --color-text-muted: hsl(43 14% 72%);
+  --color-text-subtle: hsl(40 6% 58%);
+
+  /* CTA */
+  --color-cta: var(--color-copper-mine);
+  --color-cta-hover: hsl(26 43% 56%);
+  --color-cta-active: hsl(26 43% 44%);
+  --color-cta-contrast: hsl(0 0% 100%);
+
+  /* Subtle accent tints (for highlights/borders/glows) */
+  --color-accent-soft: hsl(46 68% 47% / 0.16);
+  --color-copper-soft: hsl(26 43% 50% / 0.16);
+
+  /* =========================================
+     1. PRIMITIVE SCALE (Fixed rem steps)
+     Base: 1rem = 16px
+     ========================================= */
+  --space-1: 0.25rem; /* 4px   - Micro gaps (icon + text) */
+  --space-2: 0.5rem; /* 8px   - Tight element spacing */
+  --space-3: 0.75rem; /* 12px  - Compact input/button padding */
+  --space-4: 1rem; /* 16px  - Standard element gap */
+  --space-6: 1.5rem; /* 24px  - Card padding (compact) */
+  --space-8: 2rem; /* 32px  - Card padding (spacious) / group gap */
+  --space-12: 3rem; /* 48px  - Small section padding / mobile section */
+  --space-16: 4rem; /* 64px  - Standard section padding */
+  --space-20: 5rem; /* 80px  - Medium section padding */
+  --space-24: 6rem; /* 96px  - Large section padding */
+  --space-32: 8rem; /* 128px - Hero / major page break */
+  --space-40: 10rem; /* 160px - Extra-large editorial hero */
+
+  /* =========================================
+     2. FLUID SECTION TOKENS (Responsive)
+     Smoothly scales between mobile & desktop
+     ========================================= */
+  --space-section-sm: clamp(2.5rem, 1.5rem + 3vw, 4rem); /* 40px -> 64px */
+  --space-section-md: clamp(3.5rem, 2rem + 5vw, 6rem); /* 56px -> 96px */
+  --space-section-lg: clamp(4.5rem, 2.5rem + 7vw, 8rem); /* 72px -> 128px */
+  --space-section-xl: clamp(6rem, 3rem + 9vw, 10rem); /* 96px -> 160px */
+
+  /* =========================================
+     3. SEMANTIC ALIASES (Usage-based)
+     ========================================= */
+  --pad-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem); /* Horizontal page edge */
+  --pad-card: var(--space-6);
+  --gap-stack: var(--space-4);
+  --gap-grid: var(--space-8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
+/* Simple reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  min-height: 100%;
+  font-size: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-open-sans), sans-serif;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.main-layout {
+  padding-top: 0;
 }
 
-a {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-roboto), sans-serif;
+  font-weight: 400;
+}
+
+p {
+  font: inherit;
+}
+
+button {
+  font: inherit;
   color: inherit;
-  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Standard content section */
+.section {
+  padding-block: var(--space-section-md);
+  padding-inline: var(--pad-gutter);
+}
+
+/* High-impact hero or feature callout */
+.section--hero {
+  padding-block: var(--space-section-lg);
+  padding-inline: var(--pad-gutter);
+}
+
+/* Inner container to constrain line length */
+.container {
+  max-width: 75rem; /* 1200px */
+  margin-inline: auto;
+  display: grid;
+  gap: var(--gap-grid);
 }

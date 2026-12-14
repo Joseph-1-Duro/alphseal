@@ -1,0 +1,130 @@
+.root {
+  position: fixed;
+  right: clamp(1rem, 2vw, 1.75rem);
+  bottom: calc(clamp(1rem, 2vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  color: hsl(0 0% 100%);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.75rem) scale(0.94);
+  transition:
+    opacity 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 240ms;
+}
+
+.root[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.bubble {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: hsl(0 0% 100%);
+  box-shadow:
+    0 0 0 1px hsl(0 0% 100% / 0.14) inset,
+    0 14px 30px -12px hsl(145 63% 24% / 0.7);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.icon {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.65rem);
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: hsl(0 0% 12% / 0.96);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.35rem, -50%);
+  box-shadow: 0 12px 30px -18px hsl(0 0% 0% / 0.9);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.root:focus-visible {
+  outline: none;
+}
+
+.root:focus-visible .bubble {
+  outline: 2px solid var(--color-neutral);
+  outline-offset: 3px;
+}
+
+.root:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover .bubble {
+    background: #1fbe5b;
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px hsl(0 0% 100% / 0.14) inset,
+      0 18px 34px -12px hsl(145 63% 24% / 0.8);
+  }
+
+  .root:hover .label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (max-width: 480px) {
+  .label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transform: none;
+    transition:
+      opacity 200ms ease,
+      visibility 0s linear 200ms;
+  }
+
+  .root[data-visible="true"] {
+    transform: none;
+    transition:
+      opacity 200ms ease,
+      visibility 0s;
+  }
+
+  .bubble,
+  .label {
+    transition: none;
+  }
+}
