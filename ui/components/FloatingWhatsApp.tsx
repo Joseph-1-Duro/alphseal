@@ -1,17 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { WHATSAPP_HREF } from "@/ui/contact";
 import styles from "./FloatingWhatsApp.module.css";
 
-// TODO: replace with the real AlphaSeal number in international format (digits only).
-const WHATSAPP_NUMBER = "2348000000000";
-const PREFILLED_MESSAGE = "Hi AlphaSeal, I'd like to book a strategy call.";
 /** How many viewport heights to scroll before the button slides in. */
 const SHOW_AFTER_VIEWPORTS = 1.2;
-
-const MESSAGE_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  PREFILLED_MESSAGE,
-)}`;
 
 export default function FloatingWhatsApp() {
   const [visible, setVisible] = useState(false);
@@ -44,7 +38,7 @@ export default function FloatingWhatsApp() {
   return (
     <a
       className={styles.root}
-      href={MESSAGE_HREF}
+      href={WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
       data-visible={visible}

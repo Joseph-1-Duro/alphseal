@@ -1,14 +1,13 @@
-import { Open_Sans, Roboto } from "next/font/google";
+import { Fraunces, Public_Sans } from "next/font/google";
 
-export const openSans = Open_Sans({
+export const display = Fraunces({
   subsets: ["latin"],
-  variable: "--font-open-sans",
+  variable: "--font-display",
   display: "swap",
 });
 
-export const roboto = Roboto({
+export const body = Public_Sans({
   subsets: ["latin"],
-  variable: "--font-roboto",
+  variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "700"],
 });

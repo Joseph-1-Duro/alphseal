@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { INSTAGRAM_HREF, WHATSAPP_HREF } from "@/ui/contact";
 import styles from "./Navbar.module.css";
 
 type NavLink = {
@@ -24,33 +24,26 @@ type NavbarProps = {
 
 const DEFAULT_ITEMS: NavItem[] = [
   {
-    label: "About",
-    description: "The people and the story behind the studio.",
+    label: "Services",
+    description: "Where we plug in, from first plan to working systems.",
     links: [
-      { label: "Company", href: "/company" },
-      { label: "Careers", href: "/careers" },
+      { label: "Launch planning", href: "/#launch-planning" },
+      { label: "Operations & systems", href: "/#operations-systems" },
+      { label: "Workflow automation", href: "/#workflow-automation" },
+      { label: "Sales systems", href: "/#sales-systems" },
     ],
   },
   {
-    label: "Projects",
-    description: "Selected work from the last few years.",
+    label: "Talk to us",
+    description: "Tell us where the business is stuck.",
     links: [
-      { label: "Featured", href: "/featured" },
-      { label: "Case studies", href: "/case-studies" },
-    ],
-  },
-  {
-    label: "Contact",
-    description: "Say hello, we read everything.",
-    links: [
-      { label: "Email", href: "mailto:hello@example.com" },
-      { label: "LinkedIn", href: "https://linkedin.com" },
-      { label: "Instagram", href: "https://instagram.com" },
+      { label: "WhatsApp", href: WHATSAPP_HREF },
+      { label: "Instagram", href: INSTAGRAM_HREF },
     ],
   },
 ];
 
-const DEFAULT_CTA = { label: "Book a meeting", href: "/signup" };
+const DEFAULT_CTA = { label: "Book a call", href: WHATSAPP_HREF };
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -182,7 +175,6 @@ export default function Navbar({
 
           <div className={styles.barActions}>
             <NavAnchor className={styles.ctaDesktop} href={cta.href}>
-              <Phone className={styles.ctaIcon} aria-hidden="true" />
               <span>{cta.label}</span>
             </NavAnchor>
 
@@ -208,6 +200,7 @@ export default function Navbar({
           className={styles.panel}
           style={{ height: open ? panelHeight : 0 }}
           aria-hidden={!open}
+          inert={!open}
         >
           <div ref={contentRef} className={styles.panelInner}>
             <div className={styles.cards}>
@@ -227,7 +220,6 @@ export default function Navbar({
                       <li key={link.label}>
                         <NavAnchor className={styles.link} href={link.href} onClick={() => setOpen(false)}>
                           <span>{link.label}</span>
-                          <ArrowUpRight className={styles.linkIcon} aria-hidden="true" />
                         </NavAnchor>
                       </li>
                     ))}
@@ -237,7 +229,6 @@ export default function Navbar({
             </div>
 
             <NavAnchor className={styles.ctaMobile} href={cta.href} onClick={() => setOpen(false)}>
-              <Phone className={styles.ctaIcon} aria-hidden="true" />
               <span>{cta.label}</span>
             </NavAnchor>
           </div>

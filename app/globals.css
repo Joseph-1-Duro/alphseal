@@ -15,7 +15,6 @@
   --color-bg: var(--color-primary);
   --color-bg-subtle: var(--color-inkwell);
   --color-surface: hsl(0 0% 12%);
-  --color-surface-elevated: var(--color-secondary);
   --color-border: hsl(0 0% 22%);
   --color-border-subtle: hsl(0 0% 15%);
 
@@ -28,10 +27,6 @@
   --color-cta-hover: hsl(26 43% 56%);
   --color-cta-active: hsl(26 43% 44%);
   --color-cta-contrast: hsl(0 0% 100%);
-
-  /* Subtle accent tints (for highlights/borders/glows) */
-  --color-accent-soft: hsl(46 68% 47% / 0.16);
-  --color-copper-soft: hsl(26 43% 50% / 0.16);
 
   /* =========================================
      1. PRIMITIVE SCALE (Fixed rem steps)
@@ -63,9 +58,6 @@
      3. SEMANTIC ALIASES (Usage-based)
      ========================================= */
   --pad-gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem); /* Horizontal page edge */
-  --pad-card: var(--space-6);
-  --gap-stack: var(--space-4);
-  --gap-grid: var(--space-8);
 }
 
 /* Simple reset */
@@ -84,7 +76,7 @@ body {
 }
 
 body {
-  font-family: var(--font-open-sans), sans-serif;
+  font-family: var(--font-body), sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   background-color: var(--color-bg);
@@ -101,8 +93,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-roboto), sans-serif;
-  font-weight: 400;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
 }
 
 p {
@@ -127,24 +119,4 @@ button {
   clip: rect(0, 0, 1px, 1px);
   white-space: nowrap;
   border: 0;
-}
-
-/* Standard content section */
-.section {
-  padding-block: var(--space-section-md);
-  padding-inline: var(--pad-gutter);
-}
-
-/* High-impact hero or feature callout */
-.section--hero {
-  padding-block: var(--space-section-lg);
-  padding-inline: var(--pad-gutter);
-}
-
-/* Inner container to constrain line length */
-.container {
-  max-width: 75rem; /* 1200px */
-  margin-inline: auto;
-  display: grid;
-  gap: var(--gap-grid);
 }

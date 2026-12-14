@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import CountUp from "@/ui/components/CountUp";
 import Reveal from "@/ui/components/Reveal";
 import styles from "./WhyUs.module.css";
@@ -18,11 +17,11 @@ const STATS: Stat[] = [
 ];
 
 const REASONS = [
-  "We don't hand you a deck\u2014we build the systems, then stay through execution.",
-  "Every engagement starts with clarity: what to build, why, and in what order.",
-  "We design for your reality, not a template\u2014lean teams, real budgets, tight timelines.",
-  "Everything is documented and handed over, so the business never depends on us.",
-  "Sales, operations and automation are treated as one system, not three separate projects.",
+  "We start with what already works, not a blank template.",
+  "You work with the person doing the build, not an account team.",
+  "Every engagement ends with documentation and a handover.",
+  "We design for the team and budget you have now.",
+  "Sales, operations and automation are built as one system.",
 ];
 
 export default function WhyUs() {
@@ -39,21 +38,17 @@ export default function WhyUs() {
             <span>Why AlphaSeal</span>
           </p>
           <h2 id="why-us-heading" className={styles.title}>
-            Built for the part after the idea
+            We stay for the build.
           </h2>
           <p className={styles.lead}>
-            Most founders don&apos;t need more advice. They need someone to build
-            the machine that carries the vision.
+            Strategy is the easy part. We stay long enough to set the work up,
+            document it and hand it over in a state your team can run.
           </p>
         </header>
 
         <dl className={styles.stats}>
           {STATS.map(({ value, suffix, label }, index) => (
-            <Reveal
-              key={label}
-              className={styles.stat}
-              delay={index * 80}
-            >
+            <Reveal key={label} className={styles.stat} delay={index * 80}>
               <dt className={styles.statLabel}>{label}</dt>
               <dd className={styles.statValue}>
                 <CountUp value={value} suffix={suffix} />
@@ -65,21 +60,18 @@ export default function WhyUs() {
         <Reveal delay={80}>
           <div className={styles.body}>
             <div className={styles.note}>
-              <h3 className={styles.noteTitle}>A partner, not a presentation.</h3>
+              <h3 className={styles.noteTitle}>What you&apos;re left with</h3>
               <p className={styles.noteText}>
-                Most founders have already heard the advice. What they&apos;re
-                missing is someone who will sit in the work, make the calls, and
-                build the system that makes growth repeatable.
+                A working system, not a slide deck. Documented processes, tools
+                your team actually uses, and a handover you can repeat without
+                us.
               </p>
             </div>
 
             <ul className={styles.list}>
               {REASONS.map((reason) => (
                 <li key={reason} className={styles.listItem}>
-                  <span className={styles.bullet} aria-hidden="true">
-                    <Check className={styles.bulletIcon} strokeWidth={2.25} />
-                  </span>
-                  <span>{reason}</span>
+                  {reason}
                 </li>
               ))}
             </ul>

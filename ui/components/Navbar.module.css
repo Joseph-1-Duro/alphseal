@@ -12,14 +12,9 @@
   width: 100%;
   max-width: 75rem;
   margin-inline: auto;
-  border: 1px solid hsl(0 0% 100% / 0.24);
+  border: 1px solid hsl(0 0% 100% / 0.16);
   border-radius: 1rem;
-  background: hsl(0 0% 8% / 0.72);
-  backdrop-filter: blur(20px) saturate(120%);
-  -webkit-backdrop-filter: blur(20px) saturate(120%);
-  box-shadow:
-    0 1px 0 hsl(0 0% 100% / 0.06) inset,
-    0 18px 40px -24px hsl(0 0% 0% / 0.75);
+  background: hsl(0 0% 8%);
   overflow: clip;
   pointer-events: auto;
 }
@@ -34,10 +29,11 @@
 }
 
 .brand {
-  font-family: var(--font-roboto), sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.85rem);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   text-decoration: none;
   white-space: nowrap;
@@ -83,12 +79,11 @@
   .ctaDesktop:hover,
   .ctaMobile:hover {
     background: var(--color-cta-hover);
-    transform: translateY(-1px);
   }
 
   .card:hover {
-    border-color: hsl(26 43% 50% / 0.35);
-    background: linear-gradient(180deg, hsl(0 0% 16%) 0%, hsl(248 13% 14%) 100%);
+    border-color: hsl(0 0% 28%);
+    background: hsl(0 0% 15%);
   }
 
   .link:hover {
@@ -97,20 +92,9 @@
     background: hsl(0 0% 100% / 0.04);
   }
 
-  .link:hover .linkIcon {
-    transform: translate(2px, -2px);
-    color: var(--color-copper-mine);
-  }
-
   .brand:hover {
     color: hsl(43 50% 96%);
   }
-}
-
-.menuButton:active,
-.ctaDesktop:active,
-.ctaMobile:active {
-  transform: translateY(0);
 }
 
 .menuLabel {
@@ -187,12 +171,6 @@
   margin-top: var(--space-4);
 }
 
-.ctaIcon {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
-}
-
 .panel {
   height: 0;
   overflow: hidden;
@@ -225,10 +203,7 @@
   padding: 1.1rem;
   border: 1px solid var(--color-border);
   border-radius: 0.9rem;
-  background: linear-gradient(180deg, hsl(0 0% 14%) 0%, hsl(248 13% 13%) 100%);
-  box-shadow:
-    0 1px 0 hsl(0 0% 100% / 0.04) inset,
-    0 10px 24px -20px hsl(0 0% 0% / 0.8);
+  background: var(--color-surface);
   opacity: 0;
   transform: translateY(16px) scale(0.98);
   transition:
@@ -252,10 +227,10 @@
 }
 
 .cardLabel {
-  font-family: var(--font-roboto), sans-serif;
+  font-family: var(--font-display), Georgia, serif;
   font-size: 1.45rem;
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
@@ -277,7 +252,6 @@
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
   min-height: 2.25rem;
   padding: 0.2rem 0;
   font-size: 0.95rem;
@@ -292,16 +266,6 @@
   width: fit-content;
 }
 
-.linkIcon {
-  width: 0.95rem;
-  height: 0.95rem;
-  color: var(--color-text-subtle);
-  transition:
-    transform 180ms ease,
-    color 180ms ease;
-  flex: 0 0 auto;
-}
-
 @media (min-width: 720px) {
   .bar {
     padding: 0.95rem 1.15rem;
@@ -312,12 +276,12 @@
   }
 
   .cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
   }
 
   .card {
-    min-height: 12.5rem;
+    min-height: 13rem;
     padding: 1.2rem;
   }
 
@@ -356,8 +320,7 @@
   .burgerLine,
   .ctaDesktop,
   .ctaMobile,
-  .link,
-  .linkIcon {
+  .link {
     transition: none;
   }
 

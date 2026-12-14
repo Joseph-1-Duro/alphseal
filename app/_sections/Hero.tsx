@@ -1,9 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
-import Sparkles from "@/ui/components/Sparkles";
+import { ArrowRight } from "lucide-react";
+import { WHATSAPP_HREF } from "@/ui/contact";
 import styles from "./Hero.module.css";
-
-const WORDS = ["ideation", "clarity", "execution"] as const;
 
 export default function Hero() {
   return (
@@ -11,61 +8,47 @@ export default function Hero() {
       <div className={styles.inner}>
         <p className={styles.eyebrow}>
           <span className={styles.eyebrowLine} aria-hidden="true" />
-          <span>AlphaSeal Operations</span>
+          <span>AlphaSeal Operations &middot; Lagos, Nigeria</span>
         </p>
 
         <h1 id="hero-heading" className={styles.title}>
-          <span className="sr-only">
-            From ideation, to clarity, to execution. Business operations consulting for
-            teams ready to grow.
-          </span>
-          <span aria-hidden="true" className={styles.titleVisual}>
-            <span className={styles.titleLine}>From</span>
-            <span className={styles.rotator}>
-              {WORDS.map((word, index) => (
-                <span
-                  key={word}
-                  className={styles.rotatorWord}
-                  style={{ animationDelay: `${index * 2.4}s` }}
-                >
-                  {word}
-                  <span className={styles.rotatorDot}>.</span>
-                </span>
-              ))}
-            </span>
-          </span>
+          The systems behind a business that{" "}
+          <em className={styles.titleAccent}>runs.</em>
         </h1>
 
         <p className={styles.lead}>
-          We help businesses turn bold ideas into clear strategy and disciplined
-          execution&mdash;so growth feels intentional, not accidental.
+          We help founder-led businesses put operations, automation and sales
+          systems in place&mdash;so growth doesn&apos;t run through you for every
+          decision.
         </p>
 
         <div className={styles.actions}>
-          <Sparkles>
-            <Link className={styles.primaryCta} href="/signup">
-              <Phone className={styles.ctaIcon} aria-hidden="true" />
-              <span>Book a strategy meeting</span>
-            </Link>
-          </Sparkles>
-          <Link className={styles.secondaryCta} href="#about">
-            <span>Learn more</span>
+          <a
+            className={styles.primaryCta}
+            href={WHATSAPP_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Book a strategy call</span>
+          </a>
+          <a className={styles.secondaryCta} href="#services">
+            <span>See the services</span>
             <ArrowRight className={styles.ctaIcon} aria-hidden="true" />
-          </Link>
+          </a>
         </div>
 
-        <dl className={styles.proof} aria-label="What we focus on">
+        <dl className={styles.proof} aria-label="How we work">
+          <div className={styles.proofItem}>
+            <dt className={styles.proofLabel}>Model</dt>
+            <dd className={styles.proofValue}>Fractional COO</dd>
+          </div>
+          <div className={styles.proofItem}>
+            <dt className={styles.proofLabel}>Method</dt>
+            <dd className={styles.proofValue}>Plan, build, hand over</dd>
+          </div>
           <div className={styles.proofItem}>
             <dt className={styles.proofLabel}>Focus</dt>
-            <dd className={styles.proofValue}>Operations clarity</dd>
-          </div>
-          <div className={styles.proofItem}>
-            <dt className={styles.proofLabel}>Approach</dt>
-            <dd className={styles.proofValue}>Strategy to execution</dd>
-          </div>
-          <div className={styles.proofItem}>
-            <dt className={styles.proofLabel}>Outcome</dt>
-            <dd className={styles.proofValue}>Sustainable growth</dd>
+            <dd className={styles.proofValue}>Operations, automation, sales</dd>
           </div>
         </dl>
       </div>
