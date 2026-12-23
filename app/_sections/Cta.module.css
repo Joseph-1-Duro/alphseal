@@ -1,0 +1,200 @@
+.section {
+  position: relative;
+  padding-block: var(--space-section-lg);
+  padding-inline: var(--pad-gutter);
+  border-top: 1px solid var(--color-border-subtle);
+  scroll-margin-top: 6rem;
+  overflow: clip;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    42rem 26rem at 50% 20%,
+    hsl(26 43% 50% / 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.eyebrowLine {
+  width: 1.5rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--color-copper-mine);
+}
+
+.title {
+  display: grid;
+  justify-items: center;
+  font-size: clamp(3.25rem, 9vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--color-text);
+}
+
+/* Stack the words in one grid cell so the heading keeps the width of the
+   longest word and nothing shifts as they rotate. */
+.rotator {
+  display: grid;
+  height: 1.3em;
+  align-items: center;
+  overflow: hidden;
+  padding-inline: 0.08em;
+}
+
+.word {
+  grid-area: 1 / 1;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(0.65em);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.word[data-state="active"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.word[data-state="past"] {
+  opacity: 0;
+  transform: translateY(-0.65em);
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 1rem 1.6rem;
+  border-radius: 0.75rem;
+  background: var(--color-cta);
+  color: var(--color-cta-contrast);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.sparkle {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  animation: sparkle 2.8s ease-in-out infinite;
+}
+
+/* Soft light sweeping across the button. */
+.shine {
+  position: absolute;
+  inset: -60% -40%;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    hsl(0 0% 100% / 0.32) 50%,
+    transparent 62%
+  );
+  transform: translateX(-140%) rotate(6deg);
+  animation: shine 5.5s ease-in-out infinite;
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-copper-mine);
+  outline-offset: 3px;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(0.8) rotate(-14deg);
+    opacity: 0.65;
+  }
+  60% {
+    transform: scale(1.14) rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-140%) rotate(6deg);
+  }
+  85%,
+  100% {
+    transform: translateX(140%) rotate(6deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover {
+    background: var(--color-cta-hover);
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transition: none;
+    will-change: auto;
+  }
+
+  .sparkle,
+  .shine {
+    animation: none;
+  }
+
+  .cta {
+    transition: none;
+  }
+
+  .cta:hover {
+    transform: none;
+  }
+}
