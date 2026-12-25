@@ -67,11 +67,17 @@
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
-    color 180ms ease;
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.menuButton:disabled {
+  cursor: default;
+  opacity: 0.6;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .menuButton:hover {
+  .menuButton:not(:disabled):hover {
     background: hsl(0 0% 100% / 0.06);
     border-color: hsl(0 0% 35%);
   }

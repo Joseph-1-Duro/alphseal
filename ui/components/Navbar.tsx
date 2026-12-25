@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { INSTAGRAM_HREF, WHATSAPP_HREF } from "@/ui/contact";
 import styles from "./Navbar.module.css";
@@ -48,6 +48,9 @@ const DEFAULT_CTA = { label: "Book a call", href: WHATSAPP_HREF };
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function NavAnchor({
   href,
   className,
@@ -89,10 +92,21 @@ export default function Navbar({
   cta = DEFAULT_CTA,
 }: NavbarProps) {
   const [open, setOpen] = useState(false);
+  const [isMenuAnimating, setIsMenuAnimating] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
   const contentRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const panelId = useId();
+
+  const setMenuOpen = useCallback(
+    (nextOpen: boolean) => {
+      if (nextOpen === open) return;
+      setOpen(nextOpen);
+      setIsMenuAnimating(!prefersReducedMotion());
+    },
+    [open],
+  );
 
   useIsomorphicLayoutEffect(() => {
     const el = contentRef.current;
@@ -111,13 +125,42 @@ export default function Navbar({
   }, [items]);
 
   useEffect(() => {
+    if (!isMenuAnimating) return;
+
+    let cancelled = false;
+    let animationFrame = 0;
+
+    const waitForAnimations = () => {
+      const animations = panelRef.current?.getAnimations?.({ subtree: true }) ?? [];
+
+      if (animations.length === 0) {
+        setIsMenuAnimating(false);
+        return;
+      }
+
+      void Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
+        if (!cancelled) setIsMenuAnimating(false);
+      });
+    };
+
+    animationFrame = window.requestAnimationFrame(() => {
+      animationFrame = window.requestAnimationFrame(waitForAnimations);
+    });
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, [isMenuAnimating, open]);
+
+  useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+  }, [open, setMenuOpen]);
 
   useEffect(() => {
     if (!open) return;
@@ -143,12 +186,12 @@ export default function Navbar({
 
     const onPointerDown = (e: PointerEvent) => {
       if (!navRef.current?.contains(e.target as Node)) {
-        setOpen(false);
+        setMenuOpen(false);
       }
     };
 
     const onResize = () => {
-      setOpen(false);
+      setMenuOpen(false);
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -158,7 +201,7 @@ export default function Navbar({
       document.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
     };
-  }, [open]);
+  }, [open, setMenuOpen]);
 
   return (
     <header className={styles.root}>
@@ -168,7 +211,7 @@ export default function Navbar({
             className={styles.brand}
             href="/"
             aria-label={`${brand} home`}
-            onClick={() => setOpen(false)}
+            onClick={() => setMenuOpen(false)}
           >
             {brand}
           </Link>
@@ -184,7 +227,8 @@ export default function Navbar({
               aria-expanded={open}
               aria-controls={panelId}
               aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((v) => !v)}
+              disabled={isMenuAnimating}
+              onClick={() => setMenuOpen(!open)}
             >
               <span className={styles.menuLabel}>{open ? "Close" : "Menu"}</span>
               <span className={styles.burger} aria-hidden="true" data-open={open}>
@@ -196,6 +240,7 @@ export default function Navbar({
         </div>
 
         <div
+          ref={panelRef}
           id={panelId}
           className={styles.panel}
           style={{ height: open ? panelHeight : 0 }}
@@ -218,7 +263,7 @@ export default function Navbar({
                   <ul className={styles.links}>
                     {item.links.map((link) => (
                       <li key={link.label}>
-                        <NavAnchor className={styles.link} href={link.href} onClick={() => setOpen(false)}>
+                        <NavAnchor className={styles.link} href={link.href} onClick={() => setMenuOpen(false)}>
                           <span>{link.label}</span>
                         </NavAnchor>
                       </li>
@@ -228,7 +273,7 @@ export default function Navbar({
               ))}
             </div>
 
-            <NavAnchor className={styles.ctaMobile} href={cta.href} onClick={() => setOpen(false)}>
+            <NavAnchor className={styles.ctaMobile} href={cta.href} onClick={() => setMenuOpen(false)}>
               <span>{cta.label}</span>
             </NavAnchor>
           </div>
