@@ -4,6 +4,7 @@ import { body, display } from "../ui/fonts";
 import Navbar from "@/ui/components/Navbar";
 import Footer from "@/ui/components/Footer";
 import FloatingWhatsApp from "@/ui/components/FloatingWhatsApp";
+import Head from "next/head";
 
 export const metadata: Metadata = {
   title: "AlphaSeal Operations | Fractional COO",
@@ -14,7 +15,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
+      <Head>
+        <link rel="icon" href="/gold-monogram-logo.svg" type="image/svg+xml" />
+      </Head>
       <body className={body.className}>
         <Navbar />
         <main className="main-layout">{children}</main>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { INSTAGRAM_HREF, WHATSAPP_HREF } from "@/ui/contact";
+
 import styles from "./Navbar.module.css";
 
 type NavLink = {
@@ -213,7 +214,15 @@ export default function Navbar({
             aria-label={`${brand} home`}
             onClick={() => setMenuOpen(false)}
           >
-            {brand}
+            <img
+              src="/gold-monogram-logo.svg"
+              alt="Gold monogram emblem - AlphaSeal"
+              style={{
+                width: "80px",
+                height: "auto",
+              }}
+              className="block"
+            />
           </Link>
 
           <div className={styles.barActions}>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 176" role="img" aria-labelledby="title desc">
+  <title id="title">Gold monogram emblem</title>
+  <desc id="desc">A gold stylized A monogram with double upward chevrons and geometric marks, enclosed by a double oval border.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0b4"/>
+      <stop offset=".28" stop-color="#b99b55"/>
+      <stop offset=".52" stop-color="#f4dfa0"/>
+      <stop offset=".76" stop-color="#8f7138"/>
+      <stop offset="1" stop-color="#d8bd79"/>
+    </linearGradient>
+    <linearGradient id="goldFlat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e4a8"/>
+      <stop offset=".48" stop-color="#b99a55"/>
+      <stop offset="1" stop-color="#e4cb86"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Double oval frame -->
+  <ellipse cx="113" cy="89" rx="75.2" ry="74.3" fill="none" stroke="#8f8058" stroke-width="1.05"/>
+  <ellipse cx="113" cy="89" rx="71.4" ry="70.5" fill="none" stroke="#c9b77e" stroke-width=".85"/>
+
+  <!-- Double upward chevron -->
+  <g fill="none" stroke="url(#gold)" stroke-width="4.7" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M99 43.2 L113 34.8 L127 43.2"/>
+    <path d="M99 52.4 L113 43.8 L127 52.4"/>
+    <path d="M99 61.5 L113 52.8 L127 61.5"/>
+  </g>
+
+  <!-- Stylized A / monogram -->
+  <g fill="url(#goldFlat)" stroke="#9b8149" stroke-width=".45" stroke-linejoin="round">
+    <path d="M91.6 111.8 L109.8 66.9 L114.3 66.9 L131.8 111.8 L125.7 111.8 L111.8 77.0 L98.0 111.8 Z"/>
+    <path d="M103.1 97.0 L119.9 97.0 L121.7 101.0 L101.4 101.0 Z"/>
+    <path d="M95.0 109.4 L90.2 118.1 L83.0 119.0 L87.0 116.0 L89.8 111.0 Z"/>
+    <path d="M126.2 109.2 L135.4 109.2 L139.2 105.1 L137.2 114.0 L128.0 114.0 Z"/>
+    <path d="M111.6 76.9 L111.6 111.5 L116.2 111.5 L116.2 87.0 Z"/>
+    <path d="M94.0 111.0 L126.8 111.0 L129.0 114.1 L91.2 114.1 Z"/>
+    <path d="M132.4 111.4 L139.0 111.4 L135.7 114.3 L129.0 114.3 Z"/>
+  </g>
+
+  <!-- Lower geometric signature -->
+  <g fill="url(#gold)" stroke="#927744" stroke-width=".5" stroke-linejoin="miter">
+    <path d="M81.8 128.3 H103.6 V145.5 H81.8 Z"/>
+    <path d="M111.0 145.5 L123.4 128.3 H134.0 L121.6 145.5 Z"/>
+    <path d="M139.5 128.5 L159.1 145.5 H139.5 Z"/>
+  </g>
+</svg>

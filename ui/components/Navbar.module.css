@@ -39,6 +39,24 @@
   white-space: nowrap;
 }
 
+.brand img {
+  width: 80px;
+  height: auto;
+  transition: width 200ms ease;
+}
+
+@media (min-width: 720px) {
+  .brand img {
+    width: 80px;
+  }
+}
+
+@media (max-width: 719px) {
+  .brand img {
+    width: 48px;
+  }
+}
+
 .brand:focus-visible,
 .menuButton:focus-visible,
 .ctaDesktop:focus-visible,

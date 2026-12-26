@@ -8,7 +8,13 @@ export default function Footer() {
       <div className={styles.inner}>
         <div className={styles.brandBlock}>
           <Link className={styles.brand} href="/">
-            AlphaSeal
+            <img
+              src="/gold-monogram-logo.svg"
+              alt="Gold monogram emblem - AlphaSeal"
+              width={64}
+              height={64}
+              style={{ width: "64px", height: "auto" }}
+            />
           </Link>
           <p className={styles.tagline}>
             Operations, automation and sales systems for founder-led businesses
