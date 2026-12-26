@@ -21,7 +21,7 @@
 
 .bar {
   min-height: 4.25rem;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -53,7 +53,7 @@
 
 @media (max-width: 719px) {
   .brand img {
-    width: 48px;
+    width: 32px;
   }
 }
 

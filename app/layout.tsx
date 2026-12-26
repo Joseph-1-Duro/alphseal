@@ -24,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="main-layout">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <script src="https://cdn.jsdelivr.net/npm/favico@1.0/dist/favico.min.js" crossOrigin="anonymous"></script>
       </body>
     </html>
   );
