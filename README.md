@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AlphaSeal Operations
 
-## Getting Started
+Marketing website for **AlphaSeal Operations**, a fractional COO practice helping founder-led businesses in Lagos build the operations, automation, and sales systems needed to grow without relying on the founder for every decision.
 
-First, run the development server:
+The site is a single-page Next.js application with a responsive navigation menu, service overview, client results, testimonials carousel, WhatsApp contact actions, and a custom 404 page.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) with the App Router
+- React 19 and TypeScript
+- CSS Modules and global design tokens
+- `next/font` with Fraunces and Public Sans
+- [Lucide](https://lucide.dev/) icons
+- ESLint 10 with the Next.js core web vitals and TypeScript configurations
+
+## Requirements
+
+- Node.js 20.9 or newer
+- npm 10 or newer (the repository includes `package-lock.json`)
+
+## Getting started
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in a browser. The page updates automatically as files are edited.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+To run a standalone TypeScript check:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsc --noEmit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+app/
+  _sections/            Homepage sections and their CSS Modules
+  globals.css           Global reset, color palette, spacing, and typography tokens
+  layout.tsx            Root layout, metadata, fonts, navigation, and footer
+  not-found.tsx         Custom 404 page
+  page.tsx              Homepage composition
+ui/
+  components/           Navbar, Footer, Reveal, CountUp, and WhatsApp button
+  contact.ts            WhatsApp and Instagram links
+  fonts.ts              Fraunces and Public Sans configuration
+public/
+  gold-monogram-logo.svg
+```
 
-## Deploy on Vercel
+### Homepage sections
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The homepage is composed in `app/page.tsx` in this order:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. `Hero` — positioning statement and primary calls to action
+2. `Feature` — launch planning, operations, automation, and sales services
+3. `WhyUs` — engagement principles and animated result counters
+4. `Testimonials` — accessible, auto-rotating client testimonial carousel
+5. `Cta` — rotating Ideation / Clarity / Execution message and booking link
+
+## Customization
+
+### Contact details
+
+Update the WhatsApp number and Instagram URL in `ui/contact.ts`. The current WhatsApp number is a placeholder (`2348000000000`) and must be replaced with the real AlphaSeal line before launch.
+
+The same file controls the call links used by the hero, navigation, CTA, footer, and floating WhatsApp button.
+
+### Colors and spacing
+
+Global design tokens are defined in `app/globals.css`. Reusable tokens include:
+
+- Semantic colors such as `--color-bg`, `--color-surface`, `--color-accent`, and `--color-cta`
+- A fixed spacing scale from `--space-1` through `--space-40`
+- Fluid section spacing and gutter tokens for responsive layouts
+- Fraunces and Public Sans font variables
+
+### Content requiring client approval
+
+Before publishing production content, verify the placeholder business metrics in `app/_sections/WhyUs.tsx` and confirm that the testimonials in `app/_sections/Testimonials.tsx` are approved for publication.
+
+## Implementation notes
+
+- `next.config.ts` enables React Compiler, Cache Components, partial prefetching, and Next.js agent feedback.
+- Components respect `prefers-reduced-motion` for reveal animations, counters, the testimonial carousel, and the rotating CTA text.
+- The navigation menu supports keyboard dismissal, outside-click dismissal, scroll locking, and animated panel sizing.
+- No environment variables are required by the current application.
+- The favicon and brand mark are served from `public/gold-monogram-logo.svg`; `app/favicon.ico` remains as the fallback favicon.
+
+## Production build
+
+Validate the project locally before deploying:
+
+```bash
+npm run lint
+npm run build
+npm run start
+```
+
+The site can be deployed to Vercel or any Node.js host that supports Next.js. For Vercel, import the repository and use the default Next.js build settings; no additional environment configuration is currently needed.
+
+## Deployment checklist
+
+- Replace the placeholder WhatsApp number in `ui/contact.ts`.
+- Replace or approve the placeholder metrics in `app/_sections/WhyUs.tsx`.
+- Confirm all testimonials and business names are approved for publication.
+- Verify navigation links, WhatsApp deep links, and the Instagram profile URL.
+- Run linting, type checking, and a production build.
